@@ -1,0 +1,9 @@
+---
+import UnifiLP from '../components/UnifiLP.astro';
+import { theme, themes } from '../config/theme.js';
+import { intents } from '../config/intents.js';
+
+const activeTheme = themes[theme.active] || themes.default;
+const activeIntent = intents.default;
+---
+<UnifiLP intent={activeIntent} theme={activeTheme} />

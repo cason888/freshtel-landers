@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+.playwright-mcp/
+*.csv
+docs/superpowers/
+
+# Debug/reference screenshots
+*.png
+!public/*.png

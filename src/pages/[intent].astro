@@ -1,0 +1,18 @@
+---
+import UnifiLP from '../components/UnifiLP.astro';
+import { theme, themes } from '../config/theme.js';
+import { intents } from '../config/intents.js';
+
+export function getStaticPaths() {
+  return Object.entries(intents)
+    .filter(([key]) => key !== 'default')
+    .map(([key, intent]) => ({
+      params: { intent: intent.slug },
+      props: { intentConfig: intent },
+    }));
+}
+
+const { intentConfig } = Astro.props;
+const activeTheme = themes[theme.active] || themes.default;
+---
+<UnifiLP intent={intentConfig} theme={activeTheme} />
