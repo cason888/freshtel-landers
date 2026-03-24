@@ -36,6 +36,10 @@ if (tf) tf.textContent = hour < 12 ? 'Today' : hour < 17 ? 'This Week' : 'Tomorr
 // ========================
 const params = new URLSearchParams(window.location.search);
 const gclid = params.get('gclid');
+const city = params.get('city') || params.get('loc') || params.get('location');
+const state = params.get('state');
+
+// Pass gclid to all WhatsApp links
 if (gclid) {
   document.querySelectorAll('a[href*="wspp.my"]').forEach(a => {
     const url = new URL(a.href);
@@ -43,8 +47,17 @@ if (gclid) {
     a.href = url.toString();
   });
 }
-const city = params.get('city') || params.get('loc') || params.get('location');
-const state = params.get('state');
+
+// Carry gclid + city params to all internal links (plan tabs, etc.)
+if (gclid || city || state) {
+  document.querySelectorAll('a[href^="/"]').forEach(a => {
+    const url = new URL(a.href);
+    if (gclid) url.searchParams.set('gclid', gclid);
+    if (city) url.searchParams.set('city', city);
+    if (state) url.searchParams.set('state', state);
+    a.href = url.toString();
+  });
+}
 if (city) {
   // Hero: city name next to Unifi logo
   const logoCity = el('heroLogoCity');
