@@ -141,7 +141,7 @@ export const intents = {
     title: 'Unifi Business Broadband | From RM99/mo | MyUnifi.net',
     heroTitle: 'Unifi <span class="hero-hl">Business</span><br/>Broadband Plans',
     heroSub: 'Reliable fibre for your business. From <strong>RM99/mth</strong>.<br/>Free installation. Free phone + handset. Business-grade support.',
-    heroCta: 'Get Business Plan Now',
+    heroCta: 'Get Unifi for Your Business',
     annBar: 'Unifi Business — From <strong>RM99/mth</strong> with Free Installation',
     savings: [
       { icon: '💼', text: '<strong>Business-grade support</strong> — priority service restoration' },

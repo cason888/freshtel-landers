@@ -31,7 +31,7 @@ interface Props {
 
 const { intent, theme } = Astro.props;
 
-const WA_LINK = 'https://wspp.my/unifi';
+const WA_LINK = intent.slug === 'business' ? 'https://wspp.my/unifi-biz' : 'https://wspp.my/unifi';
 const c = theme.copy; // shorthand for theme copy overrides
 const hasFestive = theme.festiveIcons.length > 0;
 const primary = theme.colors.primary;
@@ -667,9 +667,9 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
     .title-tag { display: inline-block; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 100px; vertical-align: middle; margin-left: 4px; }
     .plans-swipe-hint { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 12px; animation: fadeIn 1s ease 1s both; }
     @media (min-width: 900px) { .plans-swipe-hint { display: none; } }
-    .plans-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+    .plans-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; touch-action: pan-x pan-y; }
     .plans-scroll::-webkit-scrollbar { display: none; }
-    .plans-row { display: flex; gap: 14px; margin-top: 4px; min-width: min-content; padding: 0 2px; }
+    .plans-row { display: flex; gap: 14px; margin-top: 4px; min-width: min-content; padding: 14px 2px 0; }
     .plans-row > .plan { min-width: 220px; max-width: 240px; flex-shrink: 0; }
     @media (min-width: 900px) { .plans-row { justify-content: center; flex-wrap: nowrap; } .plans-row > .plan { min-width: 0; max-width: none; flex: 1; } }
     @media (min-width: 1100px) { .container-wide { max-width: 1060px; } }
