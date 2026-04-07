@@ -39,14 +39,11 @@ const primaryLight = theme.colors.primaryLight;
 const primaryDark = theme.colors.primaryDark;
 const accent = theme.colors.accent || primary;
 
-// Build-time date for static content
-const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fullMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const now = new Date();
-const monthYear = months[now.getMonth()] + ' ' + now.getFullYear();
-const monthFull = fullMonths[now.getMonth()] + ' ' + now.getFullYear();
+// Month rendering happens client-side so static HTML never goes stale.
+// {month} → short "Apr 2026", {monthFull} → "April 2026", {monthName} → "April"
+const monthYear = '{{MONTH}}';
+const monthFull = '{{MONTH_FULL}}';
 
-// Replace {month} placeholder in intent strings
 function fillMonth(str: string | null): string | null {
   if (!str) return str;
   return str.replace(/\{month\}/g, monthYear);
@@ -57,7 +54,7 @@ const defaultAnnBar = monthYear + ' Promo: <strong>3 Months FREE + RM10 Off Fore
 const annBarHtml = fillMonth(c.annBar || intent.annBar) || defaultAnnBar;
 
 // Default popup content
-const promoPopupTitle = fillMonth(c.promoPopupTitle || intent.promoPopupTitle) || fullMonths[now.getMonth()] + ' Special';
+const promoPopupTitle = fillMonth(c.promoPopupTitle || intent.promoPopupTitle) || '{{MONTH_NAME}} Special';
 const promoPopupDesc = fillMonth(c.promoPopupDesc || intent.promoPopupDesc) || 'Get <strong style="color:var(--primary)">3 months FREE</strong> on 300 & 500Mbps plans + <strong>RM10 off forever</strong> on all plans. Same-day installation available!';
 const promoPopupBadge = c.promoPopupBadge || 'LIMITED TIME';
 const exitPopupTitle = c.exitPopupTitle || intent.exitPopupTitle || 'Wait! Don\'t Miss Out';
@@ -126,19 +123,19 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
     <div class="ann-track">
       <div class="ann-slide">
         <img src="/unifi-smiley.png" alt="" class="ann-icon" />
-        <span set:html={annBarHtml} />
+        <span class="js-month" set:html={annBarHtml} />
         <span class="ann-cta">Claim&nbsp;Here&nbsp;&rarr;</span>
         <span class="ann-sep">&middot;</span>
         <img src="/unifi-smiley.png" alt="" class="ann-icon" />
-        <span set:html={annBarHtml} />
+        <span class="js-month" set:html={annBarHtml} />
         <span class="ann-cta">Claim&nbsp;Here&nbsp;&rarr;</span>
         <span class="ann-sep">&middot;</span>
         <img src="/unifi-smiley.png" alt="" class="ann-icon" />
-        <span set:html={annBarHtml} />
+        <span class="js-month" set:html={annBarHtml} />
         <span class="ann-cta">Claim&nbsp;Here&nbsp;&rarr;</span>
         <span class="ann-sep">&middot;</span>
         <img src="/unifi-smiley.png" alt="" class="ann-icon" />
-        <span set:html={annBarHtml} />
+        <span class="js-month" set:html={annBarHtml} />
         <span class="ann-cta">Claim&nbsp;Here&nbsp;&rarr;</span>
         <span class="ann-sep">&middot;</span>
       </div>
@@ -490,8 +487,8 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
       <div class="popup-banner"><img src="/promo-banner.webp" alt="3 Months Free Unifi" class="popup-banner-img" loading="lazy" /></div>
       <div class="popup-body">
         <div class="popup-flash">{promoPopupBadge}</div>
-        <h3 class="popup-title" set:html={promoPopupTitle}></h3>
-        <p class="popup-desc" set:html={promoPopupDesc}></p>
+        <h3 class="popup-title js-month" set:html={promoPopupTitle}></h3>
+        <p class="popup-desc js-month" set:html={promoPopupDesc}></p>
         <a href={WA_LINK} target="_blank" rel="noopener" class="popup-cta-btn">
           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
           Claim My Free Months

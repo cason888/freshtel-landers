@@ -1,7 +1,7 @@
 /**
  * UnifiLP Client-Side JS
  * Only handles truly dynamic runtime behavior:
- * - City injection from URL params
+ * - City injection from URL params (supports Google Ads {loc_physical_ms} criterion IDs)
  * - Dynamic dates/timeframe
  * - Agent/viewer counters
  * - Social proof toasts
@@ -10,6 +10,8 @@
  * - Sticky CTA scroll
  * - Scroll fade-in observer
  */
+
+import { MY_GEO } from '../data/my-geotargets.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -20,6 +22,16 @@ const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const fullMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const now = new Date();
 const monthYear = months[now.getMonth()] + ' ' + now.getFullYear();
+const monthFullYear = fullMonths[now.getMonth()] + ' ' + now.getFullYear();
+const monthName = fullMonths[now.getMonth()];
+
+// Replace build-time month placeholders so static HTML never goes stale
+document.querySelectorAll('.js-month').forEach((node) => {
+  node.innerHTML = node.innerHTML
+    .replace(/\{\{MONTH_FULL\}\}/g, monthFullYear)
+    .replace(/\{\{MONTH_NAME\}\}/g, monthName)
+    .replace(/\{\{MONTH\}\}/g, monthYear);
+});
 
 if (el('dynamicMonth')) el('dynamicMonth').textContent = monthYear;
 if (el('stepsMonth')) el('stepsMonth').textContent = monthYear;
@@ -36,7 +48,8 @@ if (tf) tf.textContent = hour < 12 ? 'Today' : hour < 17 ? 'This Week' : 'Tomorr
 // ========================
 const params = new URLSearchParams(window.location.search);
 const gclid = params.get('gclid');
-const city = params.get('city') || params.get('loc') || params.get('location');
+const locationRaw = params.get('location') || params.get('city') || params.get('loc');
+const city = locationRaw && /^\d+$/.test(locationRaw) ? (MY_GEO[locationRaw] || null) : locationRaw;
 const state = params.get('state');
 
 // Pass gclid to all WhatsApp links
@@ -48,12 +61,12 @@ if (gclid) {
   });
 }
 
-// Carry gclid + city params to all internal links (plan tabs, etc.)
-if (gclid || city || state) {
+// Carry gclid + location params to all internal links (plan tabs, etc.)
+if (gclid || locationRaw || state) {
   document.querySelectorAll('a[href^="/"]').forEach(a => {
     const url = new URL(a.href);
     if (gclid) url.searchParams.set('gclid', gclid);
-    if (city) url.searchParams.set('city', city);
+    if (locationRaw) url.searchParams.set('location', locationRaw);
     if (state) url.searchParams.set('state', state);
     a.href = url.toString();
   });
