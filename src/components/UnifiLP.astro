@@ -32,6 +32,7 @@ interface Props {
 const { intent, theme } = Astro.props;
 
 const WA_LINK = intent.slug === 'business' ? 'https://wspp.my/unifi-biz' : 'https://wspp.my/unifi';
+const bonusCtaText = intent.slug === 'business' ? 'CLAIM FREE PHONE OFFER' : 'CLAIM 3 MONTHS FREE';
 const c = theme.copy; // shorthand for theme copy overrides
 const hasFestive = theme.festiveIcons.length > 0;
 const primary = theme.colors.primary;
@@ -172,6 +173,10 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
       </div>
       <h1 class="hero-title" style="animation: fadeUp 0.6s ease 0.2s both;" id="heroTitle" set:html={intent.heroTitle}>
       </h1>
+      <p class="hero-subline" style="animation: fadeUp 0.6s ease 0.25s both;">
+        <span class="hero-subline-flash">⚡</span>
+        Fast &amp; Free Unifi Online Application
+      </p>
       <div class="hero-perks" style="animation: fadeUp 0.6s ease 0.3s both;">
         {intent.slug === 'business' ? (
           <>
@@ -193,6 +198,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
           <span class="cta-main">{intent.heroCta}</span>
           <span class="cta-sub-text">We reply in 30 seconds &middot; 24/7</span>
         </span>
+      </a>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta" style="animation: fadeUp 0.6s ease 0.45s both;">
+        <span class="bonus-cta-spark">🎁</span>
+        <span class="bonus-cta-text">{bonusCtaText}</span>
+        <span class="bonus-cta-arrow">→</span>
       </a>
       <div class="hero-trust-row" style="animation: fadeUp 0.6s ease 0.48s both;">
         <span class="hero-price">Starts from <strong>{intent.slug === 'business' ? 'RM99/mo' : 'RM89/mo'}</strong></span>
@@ -328,6 +338,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
           <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
           Get My 6 Months Free
         </a>
+        <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta bonus-cta--on-dark">
+          <span class="bonus-cta-spark">🎁</span>
+          <span class="bonus-cta-text">{bonusCtaText}</span>
+          <span class="bonus-cta-arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -343,6 +358,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
           <a href={WA_LINK} target="_blank" rel="noopener" class="coverage-btn">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
             CHECK COVERAGE
+          </a>
+          <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta bonus-cta--on-dark bonus-cta--compact">
+            <span class="bonus-cta-spark">🎁</span>
+            <span class="bonus-cta-text">{bonusCtaText}</span>
+            <span class="bonus-cta-arrow">→</span>
           </a>
         </div>
       </div>
@@ -385,6 +405,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
         <svg class="cta-wa" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
         <span class="cta-text"><span class="cta-main">WhatsApp Us Now</span><span class="cta-sub-text">Join 12,000+ happy customers</span></span>
       </a>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta">
+        <span class="bonus-cta-spark">🎁</span>
+        <span class="bonus-cta-text">{bonusCtaText}</span>
+        <span class="bonus-cta-arrow">→</span>
+      </a>
     </div>
   </section>
 
@@ -414,6 +439,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
         <a href={WA_LINK} target="_blank" rel="noopener" class="cta-btn cta-final">
           <svg class="cta-wa" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
           <span class="cta-text"><span class="cta-main">Get Unifi Now via WhatsApp</span><span class="cta-sub-text">Free coverage check &middot; No commitment</span></span>
+        </a>
+        <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta bonus-cta--on-dark">
+          <span class="bonus-cta-spark">🎁</span>
+          <span class="bonus-cta-text">{bonusCtaText}</span>
+          <span class="bonus-cta-arrow">→</span>
         </a>
       </div>
     </div>
@@ -445,6 +475,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
   <!-- STICKY MOBILE CTA -->
   <div class="sticky" id="stickyCta">
     {hasFestive && <img src={theme.festiveIcons[0]} alt="" class="sticky-festive sticky-festive--left" />}
+    <a href={WA_LINK} target="_blank" rel="noopener" class="sticky-bonus">
+      <span class="bonus-cta-spark">🎁</span>
+      <span class="sticky-bonus-text">{bonusCtaText}</span>
+      <span class="bonus-cta-arrow">→</span>
+    </a>
     <a href={WA_LINK} target="_blank" rel="noopener" class="sticky-btn">
       <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
       <span><strong>Check Coverage Now</strong><small>Agents online &middot; Reply in 30s</small></span>
@@ -493,6 +528,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
           Claim My Free Months
         </a>
+        <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta bonus-cta--compact">
+          <span class="bonus-cta-spark">🎁</span>
+          <span class="bonus-cta-text">{bonusCtaText}</span>
+          <span class="bonus-cta-arrow">→</span>
+        </a>
         <div class="popup-online">
           <span class="popup-online-dot"></span>
           <span>Agents online now &middot; Reply in 30s</span>
@@ -511,6 +551,11 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
       <a href={WA_LINK} target="_blank" rel="noopener" class="popup-cta-btn">
         <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
         Check My Coverage Now
+      </a>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="bonus-cta bonus-cta--compact">
+        <span class="bonus-cta-spark">🎁</span>
+        <span class="bonus-cta-text">{bonusCtaText}</span>
+        <span class="bonus-cta-arrow">→</span>
       </a>
       <div class="popup-online">
         <span class="popup-online-dot"></span>
@@ -618,6 +663,60 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
     .cta-sub-text { font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 1px; }
     .cta-final { max-width: 420px; margin: 0 auto; }
     .mid-cta-btn { margin: 0 auto; }
+
+    /* HERO SUBLINE */
+    .hero-subline { display: inline-flex; align-items: center; gap: 8px; margin: 8px auto 14px; padding: 6px 16px; font-size: 13px; font-weight: 800; color: #fff; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); border-radius: 100px; letter-spacing: 0.02em; backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+    .hero-subline-flash { font-size: 14px; animation: bonusWiggle 2.4s ease-in-out infinite; display: inline-block; }
+    @media (min-width: 640px) { .hero-subline { font-size: 14px; } }
+
+    /* BONUS / SECONDARY CTA */
+    .bonus-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 400px; margin: 12px auto 0;
+      padding: 13px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, #FFD400 0%, #FF8A00 55%, #FF3D00 100%);
+      color: #1a1a2e; font-weight: 900; font-size: 15px; letter-spacing: 0.06em;
+      text-decoration: none; text-transform: uppercase;
+      position: relative; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(255, 80, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+      animation: bonusPulse 1.6s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .bonus-cta::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.2s linear infinite;
+      pointer-events: none;
+    }
+    .bonus-cta:hover { transform: translateY(-2px) scale(1.02); }
+    .bonus-cta:active { transform: translateY(0) scale(0.99); }
+    .bonus-cta-spark { font-size: 18px; z-index: 1; animation: bonusWiggle 1.4s ease-in-out infinite; display: inline-block; transform-origin: center; flex-shrink: 0; }
+    .bonus-cta-text { z-index: 1; white-space: nowrap; }
+    .bonus-cta-arrow { z-index: 1; font-weight: 900; font-size: 18px; animation: bonusArrow 1.2s ease-in-out infinite; display: inline-block; flex-shrink: 0; }
+    .bonus-cta--compact { padding: 11px 18px; font-size: 13px; margin-top: 10px; gap: 8px; }
+    @media (max-width: 360px) { .bonus-cta { font-size: 13px; gap: 8px; padding: 12px 16px; letter-spacing: 0.04em; } }
+    /* On dark/colored backgrounds (winback, coverage, final), add a subtle bright outline */
+    .bonus-cta--on-dark { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255,255,255,0.65), inset 0 1px 0 rgba(255,255,255,0.4); }
+
+    @keyframes bonusPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 80, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.4); }
+      50%      { transform: scale(1.035); box-shadow: 0 10px 28px rgba(255, 80, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.4); }
+    }
+    .bonus-cta--on-dark { animation: bonusPulseDark 1.6s ease-in-out infinite; }
+    @keyframes bonusPulseDark {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(0,0,0,0.35), 0 0 0 2px rgba(255,255,255,0.65), inset 0 1px 0 rgba(255,255,255,0.4); }
+      50%      { transform: scale(1.035); box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 0 2px rgba(255,255,255,0.85), inset 0 1px 0 rgba(255,255,255,0.4); }
+    }
+    @keyframes bonusWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25%      { transform: rotate(-12deg); }
+      75%      { transform: rotate(12deg); }
+    }
+    @keyframes bonusArrow {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(4px); }
+    }
 
     /* SAVINGS */
     .savings-bar { background: var(--primaryLight); padding: 12px 20px; border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent); }
@@ -791,9 +890,26 @@ const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
     .footer-legal { font-size: 10px; color: rgba(255,255,255,0.18); line-height: 1.5; max-width: 440px; margin: 0 auto; }
 
     /* STICKY */
-    .sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; padding: 10px 14px 12px; background: linear-gradient(to top, rgba(26,26,46,0.97) 70%, transparent); transform: translateY(100%); transition: transform 0.4s ease; overflow: visible; }
+    .sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; padding: 8px 14px 10px; background: linear-gradient(to top, rgba(26,26,46,0.97) 70%, transparent); transform: translateY(100%); transition: transform 0.4s ease; overflow: visible; display: flex; flex-direction: column; gap: 6px; }
     .sticky.visible { transform: translateY(0); }
-    .sticky-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff; padding: 14px 20px; border-radius: 14px; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.35); transition: all 0.3s ease; }
+    .sticky-bonus {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #FFD400 0%, #FF8A00 55%, #FF3D00 100%);
+      color: #1a1a2e; font-weight: 900; font-size: 13px; letter-spacing: 0.06em;
+      padding: 9px 14px; border-radius: 12px;
+      text-decoration: none; text-transform: uppercase; position: relative; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(255, 80, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.4);
+      animation: bonusPulse 1.6s ease-in-out infinite;
+    }
+    .sticky-bonus::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.2s linear infinite;
+      pointer-events: none;
+    }
+    .sticky-bonus-text { z-index: 1; white-space: nowrap; }
+    .sticky-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff; padding: 12px 20px; border-radius: 14px; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.35); transition: all 0.3s ease; }
     .sticky-btn:active { transform: scale(0.98); }
     .sticky-btn span { display: flex; flex-direction: column; }
     .sticky-btn strong { font-weight: 800; font-size: 15px; }
