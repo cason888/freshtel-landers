@@ -1,18 +1,6 @@
-# MyUnifi Ads Landing Pages
+# Maxis Fibre Ads Landing Pages
 
-Google Ads landing pages for go.myunifi.net. Separate project from the SEO site.
-
-## Key Differences from SEO Site
-
-| | SEO site (myunifi.net) | Ads LPs (go.myunifi.net) |
-|---|---|---|
-| Goal | Rank in Google organic | Convert paid traffic |
-| Navigation | Full nav + footer + internal links | NO nav, NO footer links |
-| Indexing | Indexed, sitemap submitted | noindex + robots Disallow: / |
-| Content | Long, comprehensive, keyword-rich | Short, scannable, CTA-focused |
-| CTAs | Multiple, varied | Single action: WhatsApp |
-| Schema | Full structured data | None needed |
-| Pages | 50+ and growing | 5-10 focused LPs |
+Google Ads landing pages for Maxis Home & Business Fibre. Built on the same winning conversion template as the Unifi LPs.
 
 ## Quick Start
 
@@ -21,52 +9,51 @@ npm install
 npm run dev     # runs on localhost:4322
 ```
 
+## Pages
+
+| URL | Intent | Use for |
+|---|---|---|
+| `/` | Default | Brand searches, broad keywords |
+| `/coverage` | Coverage check | "Is Maxis in my area" searches |
+| `/install` | Installation | "Same day fibre install" |
+| `/plans` | Plan compare | "Maxis fibre plans" |
+| `/promo` | 3 months free | "Maxis promo", "free months" |
+| `/switch` | Winback | "Switch from Unifi to Maxis", "best fibre to switch" |
+| `/business` | B2B | "Maxis business fibre" |
+
+## Customization
+
+- **Plan pricing & data:** `src/components/UnifiLP.astro` (top frontmatter — `plans` and `businessPlans` arrays)
+- **Hero copy / intent overrides:** `src/config/intents.js`
+- **Brand colors:** `src/config/theme.js` and `src/layouts/AdsLayout.astro` (`:root` vars)
+
+## Conversion Mechanics In Place
+
+- Sticky announcement marquee (auto-updates month)
+- Hero with dynamic city injection from Google Ads `{loc_physical_ms}` criterion ID
+- Dynamic timeframe ("Today" before noon, "This Week" after 5pm, etc.)
+- Live agent counter, "X viewing now", "Y checked today"
+- Savings + proof bars
+- Plan grid with horizontal scroll on mobile, Home/Business tabs
+- Winback card (switching from Unifi/TIME)
+- Coverage CTA with product shot
+- 3-up Why Maxis, 6-testimonial grid
+- Mid CTA + FAQ + Final CTA with live countdown
+- Sticky mobile bottom CTA
+- Social-proof toasts (rolling fake activity)
+- Timed promo popup (6s) + exit-intent popup
+- Bonus accent CTA ("CLAIM 3 MONTHS FREE") repeated across page
+
+## TODO Before Going Live
+
+- [ ] Replace `wspp.my/maxis` placeholder with real WhatsApp short link
+- [ ] Replace `wspp.my/maxis-biz` placeholder with business WhatsApp short link
+- [ ] Wire GA4 + Google Ads conversion IDs in `src/layouts/AdsLayout.astro`
+- [ ] Confirm legal/reseller copy in footer
+- [ ] Set final domain in `astro.config.mjs` + Cloudflare Pages
+
 ## Deploy to Cloudflare Pages
 
-1. Push to GitHub as a separate repo (e.g. myunifi-ads)
+1. Push to GitHub as a separate repo (e.g. `maxis-ads`)
 2. Cloudflare Pages → Create → Connect repo → Framework: Astro
-3. Custom domain: go.myunifi.net
-
-## Creating New Landing Pages
-
-Each LP = one .astro file in src/pages/:
-
-```bash
-# For a 100Mbps campaign:
-# Create src/pages/unifi-100mbps.astro
-# URL becomes: go.myunifi.net/unifi-100mbps
-
-# For a Kongsi Raya promo:
-# Create src/pages/kongsi-raya.astro
-# URL becomes: go.myunifi.net/kongsi-raya
-```
-
-Or tell Claude Code:
-```
-"Create a new ads landing page for the Unifi 500Mbps plan
-targeting gamers. WhatsApp CTA, emphasise low latency
-and 100Mbps upload. Use urgency — promo ends April 30."
-```
-
-## LP Naming Convention
-
-Use campaign-descriptive slugs:
-- /unifi-300mbps — plan-specific LP
-- /kongsi-raya — promo-specific LP
-- /unifi-gaming — audience-specific LP
-- /unifi-rumah — use-case LP
-
-## Google Ads Setup
-
-Point your ad destination URLs to:
-```
-https://go.myunifi.net/unifi-300mbps?utm_source=google&utm_medium=cpc&utm_campaign=YOUR_CAMPAIGN
-```
-
-## TODO
-
-- [ ] Replace 60XXXXXXXXX with WhatsApp number
-- [ ] Replace G-XXXXXX with GA4 ID
-- [ ] Replace AW-XXXXXX with Google Ads conversion ID
-- [ ] Add real testimonials
-- [ ] A/B test: WhatsApp CTA vs form submission
+3. Set custom domain

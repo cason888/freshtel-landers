@@ -1,5 +1,5 @@
 /**
- * UnifiLP Client-Side JS
+ * Maxis Lander Client-Side JS
  * Only handles truly dynamic runtime behavior:
  * - City injection from URL params (supports Google Ads {loc_physical_ms} criterion IDs)
  * - Dynamic dates/timeframe
@@ -54,7 +54,7 @@ const state = params.get('state');
 
 // Pass gclid to all WhatsApp links
 if (gclid) {
-  document.querySelectorAll('a[href*="wspp.my"]').forEach(a => {
+  document.querySelectorAll('a[href*="wspp.my"], a[href*="wa.me"], a[href*="wa.link"]').forEach(a => {
     const url = new URL(a.href);
     url.searchParams.set('gclid', gclid);
     a.href = url.toString();
@@ -72,7 +72,7 @@ if (gclid || locationRaw || state) {
   });
 }
 if (city) {
-  // Hero: city name next to Unifi logo
+  // Hero: city name next to Maxis logo
   const logoCity = el('heroLogoCity');
   if (logoCity) {
     logoCity.textContent = city;
@@ -84,11 +84,11 @@ if (city) {
     cityEl.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="opacity:0.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Serving ' + city + ' &middot; Same-day install available';
     cityEl.style.display = 'flex';
   }
-  // Coverage section: #1 ranked claim (white text on orange bg)
+  // Coverage section: localized claim (white text on green bg)
   const covTitle = document.querySelector('.coverage-text h2');
-  if (covTitle) covTitle.innerHTML = 'Unifi is ' + city + '\'s <span style="color:#FFD700">#1 Ranked</span> Fibre ISP';
+  if (covTitle) covTitle.innerHTML = 'Maxis Fibre is <span style="color:#FFD700">now in ' + city + '</span>';
   const covDesc = document.querySelector('.coverage-text p');
-  if (covDesc) covDesc.innerHTML = 'Based on total households installed in the area. Check your coverage now — <strong style="color:#fff">it takes 30 seconds</strong>.';
+  if (covDesc) covDesc.innerHTML = 'Check your exact address now — <strong style="color:#fff">it takes 30 seconds</strong>. Same-day install often available.';
   // Promo popup: location as social proof
   const ppDesc = document.querySelector('#promoPopup .popup-desc');
   if (ppDesc) {
@@ -116,7 +116,7 @@ const toastNames = [
   {n:'Hafiz Z.',l:'Klang'},{n:'Anisah B.',l:'Putrajaya'},{n:'Darren L.',l:'Petaling Jaya'},
   {n:'Farahani',l:'Bangsar'},{n:'Raj S.',l:'Cheras'},{n:'Aisyah N.',l:'Seremban'},
 ];
-const toastActions = ['just checked coverage','applied for Unifi 300Mbps','started a WhatsApp chat','just signed up','checked availability'];
+const toastActions = ['just checked coverage','applied for Maxis 300Mbps','started a WhatsApp chat','just signed up for Maxis Fibre','checked availability','switched from Unifi to Maxis'];
 const tb = el('toastContainer');
 
 function showToast() {

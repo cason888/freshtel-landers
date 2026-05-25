@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://go.myunifi.net',
+  site: 'https://maxisfibre.org',
   integrations: [tailwind()],
-  // No sitemap — we don't want these indexed
+  // No sitemap — Google Ads LPs are noindexed
 });

@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: { orange: '#E8593C', blue: '#185FA5', dark: '#1A1A1A', green: '#0F6E56' },
+        brand: { green: '#40C706', greenDark: '#2EA000', navy: '#002391', dark: '#0A1024' },
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
