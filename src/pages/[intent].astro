@@ -1,5 +1,5 @@
 ---
-import UnifiLP from '../components/UnifiLP.astro';
+import FreshtelLP from '../components/FreshtelLP.astro';
 import { theme, themes } from '../config/theme.js';
 import { intents } from '../config/intents.js';
 
@@ -15,4 +15,4 @@ export function getStaticPaths() {
 const { intentConfig } = Astro.props;
 const activeTheme = themes[theme.active] || themes.default;
 ---
-<UnifiLP intent={intentConfig} theme={activeTheme} />
+<FreshtelLP intent={intentConfig} theme={activeTheme} />

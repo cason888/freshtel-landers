@@ -1,0 +1,318 @@
+{
+  "pages": [
+    "https://freshtel.my/",
+    "https://freshtel.my/residential-broadband",
+    "https://freshtel.my/business-broadband",
+    "https://freshtel.my/enterprise-solutions",
+    "https://freshtel.my/coverage/location",
+    "https://freshtel.my/contact-us",
+    "https://freshtel.my/about-us"
+  ],
+  "downloadedAt": "2026-07-02T16:49:10.636Z",
+  "assets": [
+    {
+      "url": "http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://freshtel.my/web/image/1393100/",
+      "file": "1393100-01.png",
+      "bytes": 763105,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/1399873",
+      "file": "1399873-02.jpg",
+      "bytes": 135205,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/1403772",
+      "file": "1403772-03.jpg",
+      "bytes": 73410,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/1403773",
+      "file": "1403773-04.jpg",
+      "bytes": 81540,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/216715",
+      "file": "216715-05.bin",
+      "bytes": 114740,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/216719",
+      "file": "216719-06.bin",
+      "bytes": 107824,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/216720",
+      "file": "216720-07.bin",
+      "bytes": 136810,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/216721",
+      "file": "216721-08.bin",
+      "bytes": 141272,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/216722",
+      "file": "216722-09.bin",
+      "bytes": 63552,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298804",
+      "file": "298804-10.png",
+      "bytes": 23625,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298805",
+      "file": "298805-11.png",
+      "bytes": 19552,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298806",
+      "file": "298806-12.png",
+      "bytes": 9482,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298807",
+      "file": "298807-13.png",
+      "bytes": 11181,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298808",
+      "file": "298808-14.png",
+      "bytes": 50872,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298809",
+      "file": "298809-15.png",
+      "bytes": 37398,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298810",
+      "file": "298810-16.png",
+      "bytes": 39944,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298811",
+      "file": "298811-17.png",
+      "bytes": 21596,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/298812",
+      "file": "298812-18.png",
+      "bytes": 27284,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482395/oAfZRaetzRH9zXTvQNa3FW.jpeg",
+      "file": "482395-oAfZRaetzRH9zXTvQNa3FW-19.jpeg",
+      "bytes": 114163,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482396/612.jpeg",
+      "file": "482396-612-20.jpeg",
+      "bytes": 742346,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482397/613.jpeg",
+      "file": "482397-613-21.jpeg",
+      "bytes": 518101,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482406",
+      "file": "482406-22.jpg",
+      "bytes": 4513692,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482407",
+      "file": "482407-23.jpg",
+      "bytes": 92300,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482409/imageedit_1_3780958816.png",
+      "file": "482409-imageedit_1_3780958816-24.png",
+      "bytes": 612524,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482410/",
+      "file": "482410-25.jpg",
+      "bytes": 186295,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482411",
+      "file": "482411-26.jpg",
+      "bytes": 1402998,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482454",
+      "file": "482454-27.jpg",
+      "bytes": 2397567,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482455/smart-technology-with-lifestyle-homeasian-generation-family-enjoy-technology-device-hand-use-smartphone-tablet-vr-goggle-glasses-play-fun-together-sofa-living-room-home-quarantine-moment_2_10.jpeg",
+      "file": "482455-smart-technology-with-lifestyle-homeasian-generation-family-enjoy-technology-device-hand-use-smartphone-tablet-vr-goggle-glasses-play-fun-together-sofa-living-room-home-quarantine-moment_2_10-28.jpeg",
+      "bytes": 378421,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/482460/millennial-asia-businessmen-businesswomen-having-conference-video-call-meeting-brainstorming-ideas-about-new-project-colleagues-working-together-planning-strategy-enjoy-teamwork-modern-office_1_30.jpeg",
+      "file": "482460-millennial-asia-businessmen-businesswomen-having-conference-video-call-meeting-brainstorming-ideas-about-new-project-colleagues-working-together-planning-strategy-enjoy-teamwork-modern-office_1_30-29.jpeg",
+      "bytes": 587712,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484040",
+      "file": "484040-30.png",
+      "bytes": 52216,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484078",
+      "file": "484078-31.png",
+      "bytes": 2275,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484080",
+      "file": "484080-32.png",
+      "bytes": 10849,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484086",
+      "file": "484086-33.png",
+      "bytes": 3582,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484087",
+      "file": "484087-34.png",
+      "bytes": 2170,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/484097",
+      "file": "484097-35.png",
+      "bytes": 46309,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553162/",
+      "file": "553162-36.bin",
+      "bytes": 1659970,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553221",
+      "file": "553221-37.jpg",
+      "bytes": 25926,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553222",
+      "file": "553222-38.jpg",
+      "bytes": 17579,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553223",
+      "file": "553223-39.jpg",
+      "bytes": 248890,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553224",
+      "file": "553224-40.png",
+      "bytes": 397307,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553226",
+      "file": "553226-41.jpg",
+      "bytes": 502009,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553227",
+      "file": "553227-42.jpg",
+      "bytes": 118293,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553228",
+      "file": "553228-43.jpg",
+      "bytes": 162260,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553229",
+      "file": "553229-44.png",
+      "bytes": 14900,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/553305/",
+      "file": "553305-45.jpg",
+      "bytes": 338902,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://freshtel.my/web/image/666485",
+      "file": "666485-46.png",
+      "bytes": 13064,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/666489",
+      "file": "666489-47.png",
+      "bytes": 14315,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/666490",
+      "file": "666490-48.png",
+      "bytes": 44778,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://freshtel.my/web/image/website/1/favicon/",
+      "file": "website-1-favicon-49.png",
+      "bytes": 1800,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://portal.freshtel.my/web/image/123129",
+      "file": "123129-50.png",
+      "bytes": 15299,
+      "contentType": "image/png"
+    }
+  ]
+}

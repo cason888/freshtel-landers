@@ -1,4 +1,55 @@
 ---
-// Redirect all 404s to homepage
+import AdsLayout from '../layouts/AdsLayout.astro';
 ---
-<meta http-equiv="refresh" content="0;url=/" />
+
+<AdsLayout title="Page Not Found | Freshtel Internet" description="This Freshtel landing page could not be found." campaign="404" preloadHero={false}>
+  <main class="not-found">
+    <img src="/freshtel/logo-520.png" alt="Freshtel Internet" width="260" height="65" />
+    <h1>Page not found</h1>
+    <p>The link may be old or typed wrongly. Go back to the Freshtel landing page and check coverage there.</p>
+    <a href="/">Go to Freshtel Home</a>
+  </main>
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      font-family: Inter, Poppins, system-ui, sans-serif;
+      color: #221b21;
+      background: #fbf5ef;
+    }
+    .not-found img {
+      width: 210px;
+      height: auto;
+      margin-bottom: 24px;
+    }
+    .not-found h1 {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      font-weight: 900;
+    }
+    .not-found p {
+      max-width: 460px;
+      line-height: 1.6;
+      color: #706773;
+      margin-bottom: 22px;
+    }
+    .not-found a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: #ef4056;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+    }
+  </style>
+</AdsLayout>

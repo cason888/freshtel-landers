@@ -1,9 +1,8 @@
 /**
- * SITE THEME CONFIG — MAXIS FIBRE
+ * SITE THEME CONFIG - FRESHTEL INTERNET
  *
- * Single default theme. Maxis brand colors only.
- * - Primary: Shock Green #40C706 (the signature Maxis color)
- * - Secondary: Navy #002391 (Maxis wordmark color)
+ * Palette follows Freshtel official site: pink-red logo, beige "tel",
+ * teal/blue accents, and dark footer.
  */
 
 export const theme = {
@@ -13,15 +12,16 @@ export const theme = {
 export const themes = {
   default: {
     colors: {
-      primary: '#40C706',
-      primaryLight: '#EAFBE0',
-      primaryDark: '#2EA000',
-      accent: '#002391',
+      primary: '#ef4056',
+      primaryLight: '#fbf5ef',
+      primaryDark: '#c83245',
+      accent: '#e9caa7',
+      teal: '#31d7ab',
+      ink: '#423840',
     },
-    heroImage: '/maxis-why-settle-hero-desktop.webp',
-    heroOverlay: 'rgba(0,12,40,0.58)',
-    lang: 'en',
+    heroImage: '/freshtel/promo-hero-desktop.webp',
+    heroMobileImage: '/freshtel/promo-hero-mobile.webp',
+    heroOverlay: 'rgba(66, 56, 64, 0.74)',
     copy: {},
-    festiveIcons: [],
   },
 };

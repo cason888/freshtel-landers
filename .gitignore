@@ -3,6 +3,7 @@ dist/
 .astro/
 .env
 .env.*
+!.env.example
 .DS_Store
 .playwright-mcp/
 *.csv
@@ -11,3 +12,8 @@ docs/superpowers/
 # Debug/reference screenshots
 *.png
 !public/*.png
+!public/freshtel/
+!public/freshtel/*.png
+!docs/freshtel-assets/
+!docs/freshtel-assets/raw/
+!docs/freshtel-assets/raw/*.png

@@ -3,9 +3,26 @@ interface Props {
   title: string;
   description: string;
   campaign?: string;
+  heroDesktop?: string;
+  heroMobile?: string;
+  preloadHero?: boolean;
 }
 
-const { title, description, campaign = 'default' } = Astro.props;
+const {
+  title,
+  description,
+  campaign = 'default',
+  heroDesktop = '/freshtel/promo-hero-desktop.webp',
+  heroMobile = '/freshtel/promo-hero-mobile.webp',
+  preloadHero = true,
+} = Astro.props;
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || '';
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
+const adsId = import.meta.env.PUBLIC_GOOGLE_ADS_ID || '';
+const adsConversionLabel = import.meta.env.PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || '';
+const adsSendTo = adsId && adsConversionLabel ? `${adsId}/${adsConversionLabel}` : '';
+const absoluteUrl = (url: string) => siteUrl ? new URL(url, siteUrl).toString() : url;
+const pagePath = `/${campaign === 'default' ? '' : campaign}`;
 ---
 
 <!DOCTYPE html>
@@ -16,66 +33,68 @@ const { title, description, campaign = 'default' } = Astro.props;
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#40C706" />
-  <meta name="application-name" content="Maxis Fibre" />
-  <meta name="apple-mobile-web-app-title" content="Maxis Fibre" />
+  <meta name="theme-color" content="#ef4056" />
+  <meta name="application-name" content="Freshtel Internet" />
+  <meta name="apple-mobile-web-app-title" content="Freshtel Internet" />
 
   <!-- OG / Social -->
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Apply Maxis Fibre" />
-  <meta property="og:image" content="/og-share.png" />
+  <meta property="og:site_name" content="Apply Freshtel Internet" />
+  <meta property="og:image" content={absoluteUrl('/og-share.png')} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Apply Maxis Home Fibre — 3 Months FREE + Free WiFi 6 Router" />
-  <meta property="og:url" content={`/${campaign === 'default' ? '' : campaign}`} />
+  <meta property="og:image:alt" content="Apply Freshtel Internet" />
+  <meta property="og:url" content={absoluteUrl(pagePath)} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content="/og-share.png" />
+  <meta name="twitter:image" content={absoluteUrl('/og-share.png')} />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- LCP hero preload — mobile vs desktop -->
-  <link rel="preload" as="image" href="/maxis-why-settle-hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="/maxis-why-settle-hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+  {preloadHero && (
+    <>
+      <link rel="preload" as="image" href={heroMobile} media="(max-width: 767px)" fetchpriority="high" />
+      <link rel="preload" as="image" href={heroDesktop} media="(min-width: 768px)" fetchpriority="high" />
+    </>
+  )}
 
-  <!-- GA4 + Google Ads — uncomment and replace IDs if you need on-site tracking -->
-  <!--
-  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_ID"></script>
-  <script>
+  {((ga4Id || adsId) && (
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id || adsId}`}></script>
+  ))}
+  {((ga4Id || adsId) && (
+    <script define:vars={{ga4Id, adsId, adsSendTo}}>
+    window.FRESHTEL_ADS_SEND_TO = adsSendTo || '';
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', 'YOUR_GA4_ID');
-    gtag('config', 'YOUR_ADS_ID');
+    if (ga4Id) gtag('config', ga4Id);
+    if (adsId) gtag('config', adsId);
   </script>
-  -->
+  ))}
 
   <style is:global>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Maxis brand palette */
-      --green: #40C706;
-      --green-light: #EAFBE0;
-      --green-dark: #2EA000;
-      --green-glow: rgba(64, 199, 6, 0.25);
-      --navy: #002391;
-      --navy-light: #E8ECF7;
-      --navy-dark: #001358;
+      --brand: #ef4056;
+      --brand-light: #fbf5ef;
+      --brand-dark: #c83245;
+      --accent: #e9caa7;
+      --teal: #31d7ab;
       --wa: #25D366;
       --wa-dark: #1DA851;
-      --dark: #0A1024;
+      --dark: #221b21;
       --gray-50: #F9FAFB;
       --gray-100: #F3F4F6;
       --gray-200: #E5E7EB;
@@ -86,15 +105,6 @@ const { title, description, campaign = 'default' } = Astro.props;
     }
 
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-      background: #fff;
-      color: var(--dark);
-    }
 
     /* Animations */
     @keyframes fadeUp {

@@ -1,0 +1,1187 @@
+---
+import AdsLayout from '../layouts/AdsLayout.astro';
+
+interface IntentConfig {
+  slug: string;
+  title: string;
+  heroTitle: string;
+  heroSub: string;
+  heroCta: string;
+  annBar: string | null;
+  promoPopupTitle: string | null;
+  promoPopupDesc: string | null;
+  exitPopupTitle: string | null;
+  exitPopupDesc: string | null;
+}
+
+interface ThemeConfig {
+  colors: { primary: string; primaryLight: string; primaryDark: string; accent: string; teal: string; ink: string };
+  heroImage: string;
+  heroMobileImage: string;
+  heroOverlay: string;
+  copy: Record<string, string>;
+}
+
+interface Props {
+  intent: IntentConfig;
+  theme: ThemeConfig;
+}
+
+const { intent, theme } = Astro.props;
+
+const isBiz = intent.slug === 'business';
+const salesPhone = '+6011-1148 6189';
+const supportPhone = '+603-9078 2963';
+const waText = isBiz
+  ? 'Hi Freshtel, I want to check business fibre coverage and plans.'
+  : 'Hi Freshtel, I want to check home fibre coverage and plans.';
+const WA_LINK = `https://wa.me/601111486189?text=${encodeURIComponent(waText)}`;
+const monthYear = '{{MONTH}}';
+const monthFull = '{{MONTH_FULL}}';
+
+function fillMonth(str: string | null): string | null {
+  if (!str) return str;
+  return str.replace(/\{month\}/g, monthYear).replace(/\{monthFull\}/g, monthFull);
+}
+
+const annBarHtml = fillMonth(intent.annBar) || `${monthYear} Freshtel Fibre: <strong>Check coverage + apply online</strong>`;
+const promoPopupTitle = fillMonth(intent.promoPopupTitle) || 'Freshtel Fibre Promo';
+const promoPopupDesc = fillMonth(intent.promoPopupDesc) || 'Check if your address qualifies for current Freshtel 300Mbps and 500Mbps offers. Terms apply.';
+const exitPopupTitle = intent.exitPopupTitle || 'Check Coverage Before You Go';
+const exitPopupDesc = intent.exitPopupDesc || 'Send your address and we will confirm Freshtel availability before you compare plans.';
+const heroImage = isBiz ? '/freshtel/business-team.webp' : theme.heroImage;
+const heroMobileImage = isBiz ? '/freshtel/business-team.webp' : theme.heroMobileImage;
+const planLead = isBiz ? 'Business fibre from RM88/month on 24-month contract' : 'Home fibre from RM69/month on 24-month contract';
+const finalTitle = isBiz ? 'Get Freshtel Business Fibre Today' : 'Get Freshtel Fibre Installed';
+const finalSub = isBiz ? 'Ask for business coverage, fixed IP, voice and contract options.' : 'Ask for home coverage, current promos and the best plan for your address.';
+
+const residentialPlans = [
+  {
+    speed: '100Mbps',
+    devices: '10 devices',
+    noContract: 'RM99',
+    twelve: 'RM79',
+    twentyFour: 'RM69',
+    router: 'WiFi 6 router',
+    desc: 'Entry plan for daily browsing, streaming and work from home.',
+    badge: 'Lowest monthly',
+    note: 'No-contract option shown by Freshtel for highrise only.',
+    selected: false,
+  },
+  {
+    speed: '300Mbps',
+    devices: '20 devices',
+    noContract: '-',
+    twelve: 'RM119',
+    twentyFour: 'RM99',
+    router: 'WiFi 6 router',
+    desc: 'Best fit for families, HD streaming and busy homes.',
+    badge: 'Popular',
+    note: 'Optional extra mesh router: RM20/month.',
+    selected: false,
+  },
+  {
+    speed: '300Mbps Mesh',
+    devices: '20 devices',
+    noContract: '-',
+    twelve: '-',
+    twentyFour: 'RM99',
+    router: 'WiFi 6 router + 1 mesh',
+    desc: 'Special 24 months + 6 months contract with complimentary WiFi 6 Mesh Router x1.',
+    badge: 'Mesh included',
+    note: 'Complimentary mesh applies to this 30-month 300Mbps package.',
+    selected: false,
+  },
+  {
+    speed: '500Mbps',
+    devices: 'Heavy users',
+    noContract: '-',
+    twelve: 'RM149',
+    twentyFour: 'RM129',
+    router: 'WiFi 6 router',
+    desc: 'For online gaming, 4K streaming and many connected devices.',
+    badge: 'Fast home',
+    note: 'Selected locations only. Optional extra mesh router: RM20/month.',
+    selected: true,
+  },
+  {
+    speed: '1Gbps',
+    devices: 'Power users',
+    noContract: '-',
+    twelve: 'RM199',
+    twentyFour: 'RM179',
+    router: 'WiFi 7 router',
+    desc: 'High bandwidth plan for large homes and demanding work.',
+    badge: '',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+  {
+    speed: '1.68Gbps',
+    devices: 'Large families',
+    noContract: '-',
+    twelve: 'RM289',
+    twentyFour: 'RM269',
+    router: 'WiFi 7 router',
+    desc: 'For many devices streaming and working at the same time.',
+    badge: '',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+  {
+    speed: '2Gbps',
+    devices: 'Ultra heavy use',
+    noContract: '-',
+    twelve: 'RM379',
+    twentyFour: 'RM359',
+    router: 'WiFi 7 router',
+    desc: 'Top Freshtel residential tier for maximum home fibre speed.',
+    badge: 'Top speed',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+];
+
+const businessPlans = [
+  {
+    speed: '100Mbps',
+    twelve: 'RM139',
+    twentyFour: 'RM88',
+    router: 'WiFi 6 router',
+    desc: 'Basic office tasks, web browsing and email communication.',
+    badge: 'Lowest business',
+    note: 'Unlimited quota and free standard installation.',
+    selected: false,
+  },
+  {
+    speed: '300Mbps',
+    twelve: 'RM189',
+    twentyFour: 'RM118',
+    router: 'WiFi 6 router',
+    desc: 'Small teams, video calls and online collaboration.',
+    badge: 'Team pick',
+    note: 'Optional extra mesh router: RM20/month.',
+    selected: false,
+  },
+  {
+    speed: '500Mbps',
+    twelve: 'RM249',
+    twentyFour: 'RM168',
+    router: 'WiFi 6 router',
+    desc: 'Streaming, video conferencing and multiple heavy users.',
+    badge: 'Selected areas',
+    note: 'Selected locations only. Optional extra mesh router: RM20/month.',
+    selected: true,
+  },
+  {
+    speed: '1Gbps',
+    twelve: 'RM319',
+    twentyFour: 'RM198',
+    router: 'WiFi 7 router',
+    desc: 'High bandwidth applications and hosting needs.',
+    badge: 'High bandwidth',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+  {
+    speed: '1.68Gbps',
+    twelve: 'RM339',
+    twentyFour: 'RM238',
+    router: 'WiFi 7 router',
+    desc: 'Large enterprises and high traffic websites.',
+    badge: '',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+  {
+    speed: '2Gbps',
+    twelve: 'RM379',
+    twentyFour: 'RM268',
+    router: 'WiFi 7 router',
+    desc: 'Data-heavy operations and demanding office networks.',
+    badge: 'Top business',
+    note: 'Selected locations only. Optional extra mesh router: RM30/month.',
+    selected: true,
+  },
+];
+
+const homeFirst = !isBiz;
+const firstPlansTitle = homeFirst ? 'Home Fibre Plans' : 'Business Fibre Plans';
+const secondPlansTitle = homeFirst ? 'Business Fibre Plans' : 'Home Fibre Plans';
+const firstPlans = homeFirst ? residentialPlans : businessPlans;
+const secondPlans = homeFirst ? businessPlans : residentialPlans;
+
+const benefits = [
+  { title: 'Fibre optic connection', text: 'Ultra-fast, maximum performance connection.' },
+  { title: 'Quick setup', text: 'Same-day installation shown by Freshtel where available.' },
+  { title: 'Unlimited data', text: 'Plans are built for non-stop streaming and work.' },
+];
+
+const enterpriseItems = [
+  'Managed dedicated connectivity from 1Mbps to 1Gbps',
+  'Dedicated private network for multi-site offices',
+  'Managed IP communications over Freshtel network',
+  'Managed WiFi hotspot and IoT LTE solutions',
+];
+
+const faqHome = [
+  { q: 'What is the cheapest Freshtel home fibre plan?', a: 'The lowest listed home fibre monthly price is RM69/month for 100Mbps on a 24-month contract. All prices are subject to 6% SST.' },
+  { q: 'Does Freshtel have business fibre?', a: 'Yes. Freshtel lists business fibre plans from 100Mbps to 2Gbps, with 12-month and 24-month contract prices.' },
+  { q: 'Is 500Mbps or above available everywhere?', a: 'No. Freshtel marks 500Mbps and above as selected-location only. Send your address first before choosing those plans.' },
+  { q: 'What router is included?', a: '100Mbps, 300Mbps and 500Mbps plans list WiFi 6 router. 1Gbps and above list WiFi 7 router.' },
+  { q: 'Are prices inclusive of SST?', a: 'No. Freshtel states all listed prices are subject to 6% Service Tax.' },
+];
+
+const faqBiz = [
+  { q: 'What is the lowest Freshtel business fibre price?', a: 'Freshtel lists 100Mbps business fibre at RM88/month on a 24-month contract. 12-month price is RM139/month.' },
+  { q: 'Can business plans add fixed IP?', a: 'Yes. Freshtel lists RM100/month for one fixed IP, with a maximum of five IPs allowed per account.' },
+  { q: 'What voice plan terms are shown?', a: 'Business terms list the first 100 minutes free for voice plan, then RM0.11 per minute for fixed and mobile numbers.' },
+  { q: 'Do foreign companies need a deposit?', a: 'Freshtel business terms list RM500 deposit for a foreign company.' },
+];
+
+const faqs = isBiz ? faqBiz.concat(faqHome.slice(2, 4)) : faqHome;
+
+const waSvg = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+---
+
+<AdsLayout
+  title={intent.title}
+  description={intent.heroSub.replace(/<[^>]+>/g, '')}
+  campaign={intent.slug || 'default'}
+  heroDesktop={heroImage}
+  heroMobile={heroMobileImage}
+>
+  <a href={WA_LINK} target="_blank" rel="noopener" class="ann-bar">
+    <div class="ann-track">
+      <div class="ann-slide">
+        <img src="/freshtel/logo-520.png" alt="" class="ann-logo" width="120" height="30" loading="lazy" decoding="async" />
+        <span class="js-month" set:html={annBarHtml}></span>
+        <span class="ann-cta">Check now</span>
+        <span class="ann-dot"></span>
+        <img src="/freshtel/logo-520.png" alt="" class="ann-logo" width="120" height="30" loading="lazy" decoding="async" />
+        <span class="js-month" set:html={annBarHtml}></span>
+        <span class="ann-cta">Check now</span>
+      </div>
+    </div>
+  </a>
+
+  <header class="topbar">
+    <a href="/" class="topbar-logo" aria-label="Freshtel Internet">
+      <img src="/freshtel/logo-520.png" alt="Freshtel Internet" width="260" height="65" decoding="async" />
+      <span id="heroLogoCity"></span>
+    </a>
+    <nav class="topbar-nav" aria-label="Main navigation">
+      <a href="#home-plans">Home</a>
+      <a href="#business-plans">Business</a>
+      <a href="#coverage">Coverage</a>
+    </nav>
+    <a href={WA_LINK} target="_blank" rel="noopener" class="topbar-cta">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
+      Apply
+    </a>
+  </header>
+
+  <section class={`hero ${isBiz ? 'hero--biz' : ''}`}>
+    <picture>
+      <source srcset={heroMobileImage} media="(max-width: 767px)" />
+      <img src={heroImage} alt={isBiz ? 'Freshtel business fibre for Malaysian teams' : 'Freshtel fibre broadband promotion'} class="hero-img" width="1600" height="600" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-kicker">{planLead}</div>
+      <h1 set:html={intent.heroTitle}></h1>
+      <p set:html={intent.heroSub}></p>
+      <div class="hero-pills">
+        <span>100Mbps to 2Gbps</span>
+        <span>WiFi 6 / WiFi 7</span>
+        <span>6% SST applies</span>
+      </div>
+      <div class="hero-actions">
+        <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
+          {intent.heroCta}
+        </a>
+        <a href={isBiz ? '#business-plans' : '#home-plans'} class="btn btn--light">View Plans</a>
+      </div>
+      <div class="hero-trust">
+        <span>Sales: {salesPhone}</span>
+        <span>Official Freshtel package data</span>
+        <span>Coverage check first</span>
+      </div>
+      <div class="hero-city" id="heroCityLine"></div>
+    </div>
+  </section>
+
+  <section class="proof-strip fade-up">
+    <div class="proof-item"><strong>RM69</strong><span>lowest home 24-month price</span></div>
+    <div class="proof-item"><strong>RM88</strong><span>lowest business 24-month price</span></div>
+    <div class="proof-item"><strong>2Gbps</strong><span>top listed speed tier</span></div>
+  </section>
+
+  <section class="benefits fade-up">
+    {benefits.map((item) => (
+      <article class="benefit-card">
+        <span class="benefit-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M13 2 3 14h8l-1 8 11-12h-8l1-8z"></path>
+          </svg>
+        </span>
+        <h2>{item.title}</h2>
+        <p>{item.text}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="promo-section fade-up">
+    <div class="promo-copy">
+      <span class="eyebrow">Official Freshtel promo asset</span>
+      <h2>Current 300Mbps and 500Mbps offers</h2>
+      <p>Freshtel currently shows separate first 12-month promo pricing for selected 300Mbps and 500Mbps offers. The plan cards below show standard contract prices. Check coverage and eligibility first.</p>
+      <div class="promo-prices">
+        <span>300Mbps promo: RM44.50/month first 12 months</span>
+        <span>500Mbps promo: RM54.50/month first 12 months</span>
+      </div>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="text-link">Check promo eligibility</a>
+    </div>
+    <picture class="promo-image">
+      <source srcset="/freshtel/promo-hero-mobile.webp" media="(max-width: 640px)" />
+      <img src="/freshtel/promo-hero-desktop.webp" alt="Freshtel first-class internet down-to-earth price promo" width="1600" height="522" loading="lazy" decoding="async" />
+    </picture>
+  </section>
+
+  <section class="plans" id={homeFirst ? 'home-plans' : 'business-plans'}>
+    <div class="section-head fade-up">
+      <span class="eyebrow">{homeFirst ? 'Residential' : 'Commercial'}</span>
+      <h2>{firstPlansTitle}</h2>
+      <p>{homeFirst ? 'Official Freshtel standard home fibre pricing by contract term.' : 'Official Freshtel standard business fibre pricing by contract term.'}</p>
+    </div>
+    <div class="plans-grid">
+      {firstPlans.map((plan) => (
+        <article class={`plan-card fade-up ${plan.badge ? 'plan-card--marked' : ''}`}>
+          {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+          <div class="plan-top">
+            <span class="plan-name">{plan.speed}</span>
+            <span class="plan-router">{plan.router}</span>
+          </div>
+          <p class="plan-desc">{plan.desc}</p>
+          {'noContract' in plan ? (
+            <div class="price-grid price-grid--three">
+              <div><span>No Contract</span><strong>{plan.noContract}</strong></div>
+              <div><span>12 Months</span><strong>{plan.twelve}</strong></div>
+              <div><span>24 Months</span><strong>{plan.twentyFour}</strong></div>
+            </div>
+          ) : (
+            <div class="price-grid">
+              <div><span>12 Months</span><strong>{plan.twelve}</strong></div>
+              <div><span>24 Months</span><strong>{plan.twentyFour}</strong></div>
+            </div>
+          )}
+          <ul class="plan-list">
+            <li>{'devices' in plan ? plan.devices : 'Unlimited quota'}</li>
+            <li>{plan.note}</li>
+            <li>Prices subject to 6% SST</li>
+          </ul>
+          <a href={WA_LINK} target="_blank" rel="noopener" class="plan-cta">Check this plan</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="image-band fade-up">
+    <img src={homeFirst ? '/freshtel/home-family.webp' : '/freshtel/business-team.webp'} alt={homeFirst ? 'Family using Freshtel home internet' : 'Business team using Freshtel internet'} width="1000" height="605" loading="lazy" decoding="async" />
+    <div>
+      <span class="eyebrow">{homeFirst ? 'For Home' : 'For Business'}</span>
+      <h2>{homeFirst ? 'Stable internet for every corner' : 'Flexible internet for growing teams'}</h2>
+      <p>{homeFirst ? 'Freshtel positions home fibre around maximum coverage, stable connection, flexible packages and affordable pricing.' : 'Freshtel business fibre supports office tasks, video conferencing, collaboration, fixed IP and voice add-ons.'}</p>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary">Ask Freshtel Sales</a>
+    </div>
+  </section>
+
+  <section class="plans plans--alt" id={homeFirst ? 'business-plans' : 'home-plans'}>
+    <div class="section-head fade-up">
+      <span class="eyebrow">{homeFirst ? 'Commercial' : 'Residential'}</span>
+      <h2>{secondPlansTitle}</h2>
+      <p>{homeFirst ? 'Business plan options are included because many customers compare home and office lines together. These are standard contract prices.' : 'Home plans are included for owner-operators and work-from-home teams. These are standard contract prices.'}</p>
+    </div>
+    <div class="plans-grid plans-grid--compact">
+      {secondPlans.map((plan) => (
+        <article class="plan-card fade-up">
+          {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+          <div class="plan-top">
+            <span class="plan-name">{plan.speed}</span>
+            <span class="plan-router">{plan.router}</span>
+          </div>
+          <p class="plan-desc">{plan.desc}</p>
+          {'noContract' in plan ? (
+            <div class="price-grid price-grid--three">
+              <div><span>No Contract</span><strong>{plan.noContract}</strong></div>
+              <div><span>12 Months</span><strong>{plan.twelve}</strong></div>
+              <div><span>24 Months</span><strong>{plan.twentyFour}</strong></div>
+            </div>
+          ) : (
+            <div class="price-grid">
+              <div><span>12 Months</span><strong>{plan.twelve}</strong></div>
+              <div><span>24 Months</span><strong>{plan.twentyFour}</strong></div>
+            </div>
+          )}
+          <a href={WA_LINK} target="_blank" rel="noopener" class="plan-cta">Check availability</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Apply online</span>
+      <h2>Get connected in 3 steps</h2>
+    </div>
+    <div class="steps-grid">
+      <article class="step fade-up"><strong>1</strong><h3>Send address</h3><p>WhatsApp your unit, building or street name.</p></article>
+      <article class="step fade-up"><strong>2</strong><h3>Confirm coverage</h3><p>We check Freshtel availability and selected-location limits.</p></article>
+      <article class="step fade-up"><strong>3</strong><h3>Submit application</h3><p>Pick contract term, prepare documents and book installation.</p></article>
+    </div>
+  </section>
+
+  <section class="coverage" id="coverage">
+    <div class="coverage-copy fade-up">
+      <span class="eyebrow">Coverage first</span>
+      <h2 id="coverageTitle">Is Freshtel available at your address?</h2>
+      <p id="coverageDesc">Freshtel coverage and higher-speed plans depend on location. Check before choosing 500Mbps, 1Gbps, 1.68Gbps or 2Gbps.</p>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
+        Check Coverage
+      </a>
+    </div>
+    <img src="/freshtel/coverage-map.webp" alt="Freshtel internet coverage illustration" width="720" height="510" loading="lazy" decoding="async" class="coverage-img fade-up" />
+  </section>
+
+  <section class="enterprise fade-up">
+    <div class="enterprise-card">
+      <span class="eyebrow">Enterprise Solutions</span>
+      <h2>Dedicated connectivity and managed network services</h2>
+      <ul>
+        {enterpriseItems.map((item) => <li>{item}</li>)}
+      </ul>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--dark">Discuss enterprise needs</a>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Customer feedback</span>
+      <h2>Stable service, fast support</h2>
+      <p>Official Freshtel customer feedback highlights reliable internet, prompt issue handling and affordable service.</p>
+    </div>
+    <div class="testi-grid">
+      <article class="testi fade-up"><strong>Julie A.</strong><p>Happy with the payment plan package and how quickly support handles issues.</p></article>
+      <article class="testi fade-up"><strong>Razman S.</strong><p>Mentions stable, reliable service and good after-sales support.</p></article>
+      <article class="testi fade-up"><strong>Idris M.</strong><p>Shared that support attended to problems quickly when needed.</p></article>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="section-head fade-up">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Freshtel questions</h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <details class="faq-item fade-up">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="final-inner fade-up">
+      <span class="final-tag">Coverage check</span>
+      <h2>{finalTitle}</h2>
+      <p>{finalSub}</p>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary btn--large">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
+        WhatsApp Sales
+      </a>
+    </div>
+  </section>
+
+  <section class="terms">
+    <p><strong>Terms shown from Freshtel official pages.</strong> Prices are per month and subject to 6% SST. 500Mbps and above are available in selected locations only. Residential 100Mbps no-contract is marked highrise only. Additional mesh router is RM20/month for 300Mbps and 500Mbps, RM30/month for 1Gbps and above. Passport holders may require RM500 deposit. Business fixed IP is RM100/month; foreign company deposit is RM500.</p>
+  </section>
+
+  <footer class="footer">
+    <img src="/freshtel/logo-520.png" alt="Freshtel Internet" width="260" height="65" loading="lazy" decoding="async" />
+    <div class="footer-grid">
+      <p><strong>Sales</strong><br />{salesPhone}</p>
+      <p><strong>Support</strong><br />{supportPhone}</p>
+      <p><strong>Email</strong><br />support@freshtel.my<br />hello@freshtel.my</p>
+      <p><strong>Address</strong><br />Lot 11, 2nd Floor Retail,<br />Millerz Square @ Old Klang Road,<br />No. 357, Jalan Kelang Lama,<br />57000 Kuala Lumpur.</p>
+    </div>
+    <p class="footer-fine">This lander helps customers apply for Freshtel Internet services. Package information is based on Freshtel official pages checked July 2, 2026. Coverage and promotions are subject to Freshtel approval.</p>
+  </footer>
+
+  <div class="sticky" id="stickyCta">
+    <a href={WA_LINK} target="_blank" rel="noopener" class="sticky-btn">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d={waSvg}/></svg>
+      <span><strong>Check Coverage</strong><small>WhatsApp Freshtel sales</small></span>
+    </a>
+  </div>
+
+  <div class="popup-bg" id="promoPopup">
+    <div class="popup popup--promo">
+      <button class="popup-x" id="promoClose" aria-label="Close">&times;</button>
+      <img src="/freshtel/promo-hero-mobile.webp" alt="" class="popup-hero" width="430" height="600" loading="lazy" decoding="async" />
+      <div class="popup-body">
+        <span class="eyebrow">Promo check</span>
+        <h3 class="js-month" set:html={promoPopupTitle}></h3>
+        <p class="popup-desc js-month" set:html={promoPopupDesc}></p>
+        <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary">Check my address</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup-bg" id="popupOverlay">
+    <div class="popup">
+      <button class="popup-x" id="popupClose" aria-label="Close">&times;</button>
+      <img src="/freshtel/router-icon.webp" alt="" class="popup-icon" width="96" height="96" loading="lazy" decoding="async" />
+      <h3 set:html={exitPopupTitle}></h3>
+      <p set:html={exitPopupDesc}></p>
+      <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn--primary">Check Coverage</a>
+    </div>
+  </div>
+
+  <script src="../components/FreshtelLP-client.js"></script>
+
+  <style is:global>
+    :root {
+      --primary: #ef4056;
+      --primary-light: #fbf5ef;
+      --primary-dark: #c83245;
+      --accent: #e9caa7;
+      --teal: #31d7ab;
+      --ink: #423840;
+      --dark: #221b21;
+      --muted: #706773;
+      --line: #eadfe2;
+      --soft: #fbf5ef;
+      --blue: #4a90e2;
+      --wa: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: Inter, Poppins, system-ui, sans-serif;
+      background: #fff;
+      color: var(--dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .ann-bar {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(34, 27, 33, 0.14);
+    }
+    .ann-track { overflow: hidden; }
+    .ann-slide {
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .ann-logo { width: 96px; height: auto; background: rgba(255,255,255,0.95); border-radius: 4px; padding: 3px 8px; }
+    .ann-cta { text-decoration: underline; text-underline-offset: 3px; }
+    .ann-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 10;
+    }
+    .topbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+    .topbar-logo img { width: 168px; height: auto; }
+    .topbar-logo span {
+      display: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      border-left: 2px solid var(--line);
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+    .topbar-logo span.active { display: inline; }
+    .topbar-nav { display: none; align-items: center; gap: 22px; font-size: 14px; font-weight: 800; color: var(--muted); }
+    .topbar-nav a { text-decoration: none; }
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      background: var(--wa);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--ink);
+      padding: 34px 18px;
+    }
+    .hero picture, .hero-img, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-img { object-fit: cover; object-position: center; }
+    .hero--biz .hero-img { object-position: center; }
+    .hero-overlay { background: linear-gradient(90deg, rgba(34,27,33,0.88), rgba(34,27,33,0.58), rgba(239,64,86,0.10)); }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      color: #fff;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.05;
+      font-weight: 950;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    }
+    .hero h1 .hero-hl { color: var(--accent); }
+    .hero p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      max-width: 520px;
+      margin-bottom: 16px;
+    }
+    .hero p strong { color: #fff; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .hero-pills span {
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      backdrop-filter: blur(8px);
+    }
+    .hero-actions { display: flex; flex-direction: column; gap: 10px; max-width: 390px; }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.78);
+      font-weight: 800;
+    }
+    .hero-trust span { background: rgba(255,255,255,0.12); border-radius: 8px; padding: 6px 9px; }
+    .hero-trust strong { color: var(--teal); }
+    .hero-city {
+      display: none;
+      margin-top: 10px;
+      width: fit-content;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 950;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--primary); color: #fff; box-shadow: 0 8px 22px rgba(239,64,86,0.28); }
+    .btn--primary:hover { background: var(--primary-dark); }
+    .btn--light { background: #fff; color: var(--primary); }
+    .btn--dark { background: var(--ink); color: #fff; }
+    .btn--large { padding: 15px 24px; font-size: 16px; animation: pulse 1.8s ease-in-out infinite; }
+    .text-link { color: var(--primary); font-weight: 950; text-decoration: none; border-bottom: 2px solid var(--primary); padding-bottom: 2px; }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .proof-item {
+      background: #fff;
+      text-align: center;
+      padding: 18px;
+    }
+    .proof-item strong { display: block; color: var(--primary); font-size: 26px; font-weight: 950; line-height: 1; }
+    .proof-item span { display: block; color: var(--muted); font-size: 12px; font-weight: 800; margin-top: 5px; }
+
+    .benefits {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 34px 18px 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .benefit-card, .plan-card, .step, .testi, .faq-item, .enterprise-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .benefit-card { padding: 18px; display: grid; grid-template-columns: 42px 1fr; gap: 4px 12px; align-items: start; }
+    .benefit-icon {
+      grid-row: span 2;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .benefit-card h2 { font-size: 16px; font-weight: 950; }
+    .benefit-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .promo-section, .image-band, .coverage, .enterprise, .testimonials, .faq, .steps, .plans, .final, .terms {
+      padding: 46px 18px;
+    }
+    .promo-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+    .promo-copy h2, .image-band h2, .coverage h2, .enterprise h2, .section-head h2, .final h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 950;
+      margin: 8px 0 10px;
+    }
+    .promo-copy p, .image-band p, .coverage p, .section-head p, .final p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+      max-width: 650px;
+    }
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+    .promo-prices {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+    .promo-prices span {
+      display: block;
+      background: var(--soft);
+      border: 1px solid #f0dfd2;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 950;
+    }
+    .promo-image img { width: 100%; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(34,27,33,0.10); }
+
+    .plans { background: #fff; }
+    .plans--alt { background: var(--soft); }
+    .section-head {
+      max-width: 1120px;
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+    .section-head p { margin: 0 auto; }
+    .plans-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .plan-card {
+      padding: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      box-shadow: 0 8px 18px rgba(34,27,33,0.04);
+    }
+    .plan-card--marked { border-color: rgba(239,64,86,0.35); }
+    .plan-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10px;
+      font-weight: 950;
+    }
+    .plan-top { padding-right: 86px; margin-bottom: 10px; }
+    .plan-name { display: block; font-size: 25px; font-weight: 950; line-height: 1; }
+    .plan-router { display: block; color: var(--primary); font-size: 12px; font-weight: 900; margin-top: 5px; }
+    .plan-desc { color: var(--muted); font-size: 13px; line-height: 1.5; min-height: 58px; margin-bottom: 14px; }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .price-grid--three { grid-template-columns: repeat(3, 1fr); }
+    .price-grid div {
+      background: var(--soft);
+      border: 1px solid #f0dfd2;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      min-width: 0;
+    }
+    .price-grid span { display: block; color: var(--muted); font-size: 10px; font-weight: 900; margin-bottom: 4px; }
+    .price-grid strong { display: block; color: var(--dark); font-size: 18px; font-weight: 950; white-space: nowrap; }
+    .plan-list { list-style: none; margin: 0 0 16px; display: grid; gap: 8px; }
+    .plan-list li {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      padding-left: 17px;
+      position: relative;
+    }
+    .plan-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .plan-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .image-band {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+    .image-band img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+    .image-band .btn { margin-top: 18px; width: fit-content; }
+
+    .steps { background: #fff; }
+    .steps-grid {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .step { padding: 20px; text-align: center; }
+    .step strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .step h3 { font-size: 17px; font-weight: 950; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .coverage {
+      background: linear-gradient(135deg, var(--ink), #5b2630);
+      color: #fff;
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+    .coverage-copy, .coverage-img { width: 100%; max-width: 540px; margin: 0 auto; }
+    .coverage p { color: rgba(255,255,255,0.78); }
+    .coverage .btn { margin-top: 18px; width: fit-content; }
+    .coverage-img { border-radius: 8px; background: #fff; border: 1px solid rgba(255,255,255,0.22); }
+
+    .enterprise { background: var(--soft); }
+    .enterprise-card { max-width: 840px; margin: 0 auto; padding: 24px; }
+    .enterprise ul { list-style: none; display: grid; gap: 10px; margin: 18px 0 22px; }
+    .enterprise li { color: var(--muted); padding-left: 18px; position: relative; line-height: 1.5; }
+    .enterprise li::before { content: ''; width: 8px; height: 8px; background: var(--blue); border-radius: 50%; position: absolute; left: 0; top: 9px; }
+
+    .testimonials { background: #fff; }
+    .testi-grid {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .testi { padding: 18px; background: #fff; }
+    .testi strong { display: block; font-size: 15px; font-weight: 950; margin-bottom: 8px; color: var(--primary); }
+    .testi p { color: var(--muted); line-height: 1.55; font-size: 13px; }
+
+    .faq { background: var(--soft); }
+    .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq-item { background: #fff; overflow: hidden; }
+    .faq-item summary {
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 950;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { padding: 0 18px 16px; color: var(--muted); line-height: 1.6; font-size: 14px; }
+
+    .final {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      text-align: center;
+    }
+    .final-inner { max-width: 720px; margin: 0 auto; }
+    .final p { color: rgba(255,255,255,0.86); margin: 0 auto 18px; }
+    .final-tag {
+      display: inline-flex;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .terms {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .terms p { max-width: 980px; margin: 0 auto; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .terms strong { color: var(--dark); }
+
+    .footer {
+      background: var(--ink);
+      color: #fff;
+      padding: 34px 18px 104px;
+    }
+    .footer > img {
+      width: 190px;
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin: 0 auto 24px;
+    }
+    .footer-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .footer-grid strong { color: #fff; }
+    .footer-fine { max-width: 720px; margin: 26px auto 0; text-align: center; color: rgba(255,255,255,0.42); font-size: 11px; line-height: 1.6; }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      transform: translateY(110%);
+      transition: transform 0.25s ease;
+      padding: 10px 14px;
+      background: linear-gradient(to top, rgba(34,27,33,0.98), rgba(34,27,33,0.80));
+    }
+    .sticky.visible { transform: translateY(0); }
+    .sticky-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 950;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.25);
+    }
+    .sticky-btn span { display: flex; flex-direction: column; }
+    .sticky-btn small { font-size: 11px; opacity: 0.82; font-weight: 800; }
+
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(34,27,33,0.68);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      backdrop-filter: blur(4px);
+    }
+    .popup-bg.active { opacity: 1; pointer-events: auto; }
+    .popup {
+      width: min(380px, 100%);
+      background: #fff;
+      border-radius: 8px;
+      position: relative;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .popup--promo { padding: 0; overflow: hidden; }
+    .popup-x {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.92);
+      font-size: 24px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .popup-hero { width: 100%; height: 230px; object-fit: cover; object-position: center top; }
+    .popup-body { padding: 18px; }
+    .popup h3 { font-size: 22px; font-weight: 950; margin: 8px 0; }
+    .popup p { color: var(--muted); line-height: 1.55; font-size: 14px; margin-bottom: 16px; }
+    .popup-icon { width: 72px; height: 72px; margin: 0 auto 12px; }
+
+    @media (max-width: 420px) {
+      .topbar { padding: 10px 12px; gap: 8px; }
+      .topbar-logo img { width: 136px; }
+      .topbar-logo span.active { display: none; }
+      .topbar-cta { padding: 9px 10px; font-size: 13px; }
+      .hero { min-height: 540px; align-items: end; padding-bottom: 28px; }
+      .hero-overlay { background: linear-gradient(180deg, rgba(34,27,33,0.25), rgba(34,27,33,0.86)); }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 14px; }
+      .price-grid--three { grid-template-columns: 1fr; }
+      .plan-desc { min-height: 0; }
+    }
+
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; max-width: none; }
+      .proof-strip { grid-template-columns: repeat(3, 1fr); }
+      .benefits { grid-template-columns: repeat(3, 1fr); }
+      .steps-grid, .testi-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); text-align: left; }
+    }
+
+    @media (min-width: 768px) {
+      .topbar { padding: 14px 28px; }
+      .topbar-nav { display: flex; }
+      .hero { min-height: 610px; padding: 52px 38px; }
+      .hero h1 { font-size: 58px; }
+      .hero p { font-size: 18px; }
+      .promo-section, .image-band, .coverage { grid-template-columns: 0.85fr 1.15fr; }
+      .coverage { padding-left: 38px; padding-right: 38px; }
+      .coverage-img { max-width: 560px; }
+      .plans-grid { grid-template-columns: repeat(2, 1fr); }
+      .sticky { display: none; }
+    }
+
+    @media (min-width: 1100px) {
+      .plans-grid { grid-template-columns: repeat(4, 1fr); }
+      .plans-grid--compact { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</AdsLayout>

@@ -1,59 +1,49 @@
-# Maxis Fibre Ads Landing Pages
+# Freshtel Landers
 
-Google Ads landing pages for Maxis Home & Business Fibre. Built on the same winning conversion template as the Unifi LPs.
+Astro Google Ads landing pages for Freshtel Internet home and business fibre.
 
 ## Quick Start
 
 ```bash
 npm install
-npm run dev     # runs on localhost:4322
+npm run dev
 ```
+
+Local dev runs on `http://localhost:4322`.
 
 ## Pages
 
-| URL | Intent | Use for |
-|---|---|---|
-| `/` | Default | Brand searches, broad keywords |
-| `/coverage` | Coverage check | "Is Maxis in my area" searches |
-| `/install` | Installation | "Same day fibre install" |
-| `/plans` | Plan compare | "Maxis fibre plans" |
-| `/promo` | 3 months free | "Maxis promo", "free months" |
-| `/switch` | Winback | "Switch from Unifi to Maxis", "best fibre to switch" |
-| `/business` | B2B | "Maxis business fibre" |
+| URL | Intent |
+|---|---|
+| `/` | Default home and business offer |
+| `/coverage` | Coverage check |
+| `/install` | Installation |
+| `/plans` | Plan comparison |
+| `/promo` | Promo seekers |
+| `/switch` | Provider switchers |
+| `/business` | Business fibre |
 
-## Customization
+## Key Files
 
-- **Plan pricing & data:** `src/components/UnifiLP.astro` (top frontmatter — `plans` and `businessPlans` arrays)
-- **Hero copy / intent overrides:** `src/config/intents.js`
-- **Brand colors:** `src/config/theme.js` and `src/layouts/AdsLayout.astro` (`:root` vars)
+- `src/components/FreshtelLP.astro` - page sections, plan data, layout CSS.
+- `src/components/FreshtelLP-client.js` - city insertion, tracking events, popups, sticky CTA.
+- `src/config/intents.js` - page-specific copy.
+- `src/config/theme.js` - Freshtel colors and hero assets.
+- `public/freshtel/` - optimized public assets.
+- `docs/freshtel-assets/raw/` - official raw asset downloads and manifest.
 
-## Conversion Mechanics In Place
+## Launch Env Vars
 
-- Sticky announcement marquee (auto-updates month)
-- Hero with dynamic city injection from Google Ads `{loc_physical_ms}` criterion ID
-- Dynamic timeframe ("Today" before noon, "This Week" after 5pm, etc.)
-- Live agent counter, "X viewing now", "Y checked today"
-- Savings + proof bars
-- Plan grid with horizontal scroll on mobile, Home/Business tabs
-- Winback card (switching from Unifi/TIME)
-- Coverage CTA with product shot
-- 3-up Why Maxis, 6-testimonial grid
-- Mid CTA + FAQ + Final CTA with live countdown
-- Sticky mobile bottom CTA
-- Social-proof toasts (rolling fake activity)
-- Timed promo popup (6s) + exit-intent popup
-- Bonus accent CTA ("CLAIM 3 MONTHS FREE") repeated across page
+- `PUBLIC_SITE_URL` - production URL for absolute OG tags.
+- `PUBLIC_GA4_ID` - GA4 ID.
+- `PUBLIC_GOOGLE_ADS_ID` - Google Ads ID.
+- `PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` - conversion label for WhatsApp clicks.
 
-## TODO Before Going Live
+Set these before paid traffic. Without the Google values, the page still works but WhatsApp conversion tracking will not fire.
 
-- [ ] Replace `wspp.my/maxis` placeholder with real WhatsApp short link
-- [ ] Replace `wspp.my/maxis-biz` placeholder with business WhatsApp short link
-- [ ] Wire GA4 + Google Ads conversion IDs in `src/layouts/AdsLayout.astro`
-- [ ] Confirm legal/reseller copy in footer
-- [ ] Set final domain in `astro.config.mjs` + Cloudflare Pages
+## Notes
 
-## Deploy to Cloudflare Pages
-
-1. Push to GitHub as a separate repo (e.g. `maxis-ads`)
-2. Cloudflare Pages → Create → Connect repo → Framework: Astro
-3. Set custom domain
+- Prices are from Freshtel official pages and are subject to 6% SST.
+- 500Mbps and above are marked selected-location only.
+- WhatsApp sales link uses `+6011-1148 6189`.
+- Tracking is wired through env vars above; no IDs are hardcoded.
